@@ -120,20 +120,11 @@ a.dl small{color:var(--muted);font-weight:500}
 .verdict{list-style:none;display:grid;gap:10px}
 .verdict li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:11px 15px;font-size:14px}
 .tag-heur{display:inline-block;font:700 10px "Geist",sans-serif;letter-spacing:.14em;background:var(--ink);color:var(--on-ink);border-radius:5px;padding:2px 8px;margin-right:9px;vertical-align:1px}
-.aibox{margin-top:8px}
-.aigrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.aigrid label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
-.aigrid input{width:100%;font:500 14px "Geist",sans-serif;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);outline:none}
-.aigrid input:focus{border-color:var(--ink)}
-.ainote{font-size:12.5px;color:var(--muted);margin:10px 0 16px}
-.aiout{background:#201c17;color:#d8d2c2;border-radius:12px;padding:18px 20px;font-size:14px;line-height:1.7;white-space:pre-wrap;display:none;margin-top:14px}
-.aiout.show{display:block}
 footer{margin-top:54px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
 footer a{color:var(--ink);font-weight:600}
 .empty{border:1.5px dashed var(--line);border-radius:var(--r);padding:44px 26px;text-align:center;color:var(--muted);font-size:14.5px;background:rgba(251,250,246,.5)}
 @media(max-width:640px){
   .card{padding:20px}
-  .aigrid{grid-template-columns:1fr}
   .kv{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
 }
 .mgl-home{display:inline-flex;align-items:center;align-self:center;color:inherit;flex:none;line-height:0;pointer-events:auto;margin-right:10px}.mgl-home svg{height:24px;width:auto;display:block;fill:currentColor;stroke:none}
@@ -172,20 +163,6 @@ footer a{color:var(--ink);font-weight:600}
 
   <div id="dossier"><div class="empty" data-i18n="emptyState">Your dossier will appear here — overview, releases, tech stack, structure, signals and verdict.</div></div>
 
-  <div class="card aibox" style="margin-top:18px">
-    <h2 data-i18n-html="aiTitle">Interpret with AI <span style="font-family:Geist;font-size:12px;color:var(--muted)">(optional · BYOK)</span></h2>
-    <p class="sub" data-i18n="aiSub">Bring your own key. The tool is fully useful without it — this only adds a plain-language reading of the findings above. Your key stays in this browser's localStorage and is sent only to the endpoint you choose.</p>
-    <div class="aigrid">
-      <div><label data-i18n="aiEndpoint">Endpoint (OpenAI-compatible)</label><input id="ai-endpoint" value="https://api.openai.com/v1/chat/completions" spellcheck="false"></div>
-      <div><label data-i18n="aiModel">Model</label><input id="ai-model" value="gpt-4o-mini" spellcheck="false"></div>
-    </div>
-    <div class="aigrid" style="grid-template-columns:1fr">
-      <div><label data-i18n="aiKey">API key</label><input id="ai-key" type="password" data-i18n-ph="aiKeyPh" placeholder="sk-…" autocomplete="off"></div>
-    </div>
-    <button class="btn btn-go" id="btn-ai" data-i18n="aiBtn">Interpret findings with AI</button>
-    <p class="ainote" data-i18n="aiNote">No key = no AI call, ever. The analysis above never pretends a model is involved.</p>
-    <div class="aiout" id="aiout"></div>
-  </div>
 
   <footer>
     <span>REA · MIT · <span data-i18n="footNote">heuristic, client-side, honest</span></span>
@@ -208,11 +185,6 @@ en:{
   tagline:'Paste a <b>GitHub repo</b> or a <b>website URL</b> — get a structured build sheet: tech stack, releases, file anatomy, framework fingerprints and honest heuristic verdicts. No account, no backend.',
   inputPh:"github.com/owner/repo · owner/repo · example.com", analyze:"Analyze", analyzing:"Analyzing…",
   tryLabel:"Try:", emptyState:"Your dossier will appear here — overview, releases, tech stack, structure, signals and verdict.",
-  aiTitle:'Interpret with AI <span style="font-family:Geist;font-size:12px;color:var(--muted)">(optional · BYOK)</span>',
-  aiSub:"Bring your own key. The tool is fully useful without it — this only adds a plain-language reading of the findings above. Your key stays in this browser's localStorage and is sent only to the endpoint you choose.",
-  aiEndpoint:"Endpoint (OpenAI-compatible)", aiModel:"Model", aiKey:"API key", aiKeyPh:"sk-…",
-  aiBtn:"Interpret findings with AI", aiWorking:"Asking your model…",
-  aiNote:"No key = no AI call, ever. The analysis above never pretends a model is involved.",
   footNote:"heuristic, client-side, honest",
   logFetching:"Fetching", logDone:"done", logFail:"failed",
   sRepoMeta:"repo metadata", sLangs:"language stats", sTree:"file tree", sReadme:"README", sPkg:"package.json",
@@ -222,8 +194,6 @@ en:{
   errGh404:"GitHub returned 404 — is the repo public and the name spelled right?",
   errRate:"GitHub API rate limit hit (60/hr for anonymous). Wait a bit and retry.",
   errFetch:"Could not fetch that page through any proxy. It may block proxies, require JS rendering, or be offline — I won't invent data.",
-  errAiKey:"Paste an API key first (stored only in this browser).",
-  errAi:"AI call failed: ",
   secOverview:"Overview", secTech:"Tech stack", secStruct:"Structure", secSignals:"Signals", secVerdict:"Verdict",
   secReleases:"Releases", relLatest:"Latest", relAssets:"Downloads", relSource:"Source code",
   relNoAssets:"No attached binaries — source archives below.", relPast:"Previous versions",
@@ -238,18 +208,12 @@ en:{
   scripts:"scripts", deps:"dependencies",
   links:"Links", intExt:"internal / external", imgs:"Images", scriptsN:"Scripts", stylesN:"Stylesheets",
   title:"Title", metaDesc:"Meta description", langAttr:"HTML lang", outline:"Heading outline",
-  aiVerdictTitle:"AI interpretation", sysPrompt:"You are a senior software analyst. Read the JSON build-sheet and give a concise plain-language verdict: what this thing is, how it's built, and 3 notable observations. No markdown tables; short paragraphs and bullets are fine. Be honest about uncertainty."
 },
 zh:{
   brandSub:"Mountain Grey Lab · 開源實驗室", kicker:"程式碼與網站的結構 X 光",
   tagline:'貼上 <b>GitHub repo</b> 或 <b>網站網址</b>，即刻得到結構化建造清單：技術棧、發佈版本、檔案解剖、框架指紋同誠實標示的啟發式結論。唔使帳戶，唔使後端。',
   inputPh:"github.com/owner/repo · owner/repo · example.com", analyze:"分析", analyzing:"分析緊…",
   tryLabel:"試下：", emptyState:"分析報告會喺呢度出現——總覽、發佈版本、技術棧、結構、訊號同結論。",
-  aiTitle:'用 AI 解讀 <span style="font-family:Geist;font-size:12px;color:var(--muted)">（可選 · 自備 key）</span>',
-  aiSub:"自備 API key。冇 key 照樣用到全部功能——呢個只係將上面嘅發現翻譯做人話。key 只會留喺你瀏覽器嘅 localStorage，只會送去你指定嘅 endpoint。",
-  aiEndpoint:"Endpoint（OpenAI-compatible）", aiModel:"模型", aiKey:"API key", aiKeyPh:"sk-…",
-  aiBtn:"叫 AI 解讀分析結果", aiWorking:"問緊你嘅模型…",
-  aiNote:"冇 key 就唔會有 AI call。上面嘅分析永遠唔會扮有模型參與。",
   footNote:"啟發式 · 純前端 · 誠實",
   logFetching:"抓取緊", logDone:"完成", logFail:"失敗",
   sRepoMeta:"repo 元資料", sLangs:"語言統計", sTree:"檔案樹", sReadme:"README", sPkg:"package.json",
@@ -259,8 +223,6 @@ zh:{
   errGh404:"GitHub 回 404——個 repo 係咪公開？名有冇打錯？",
   errRate:"撞到 GitHub API 限流（匿名每小時 60 次），等陣再試。",
   errFetch:"經任何 proxy 都抓唔到呢頁——可能擋 proxy、要 JS 渲染，或者已經 offline。我唔會老作數據。",
-  errAiKey:"先貼 API key（只存喺呢個瀏覽器）。",
-  errAi:"AI call 失敗：",
   secOverview:"總覽", secTech:"技術棧", secStruct:"結構", secSignals:"訊號", secVerdict:"結論",
   secReleases:"發佈版本", relLatest:"最新", relAssets:"下載", relSource:"源碼",
   relNoAssets:"冇附帶執行檔——下面係源碼壓縮包。", relPast:"過往版本",
@@ -275,7 +237,6 @@ zh:{
   scripts:"個 scripts", deps:"個 dependencies",
   links:"連結", intExt:"內部 / 外部", imgs:"圖片", scriptsN:"Script", stylesN:"樣式表",
   title:"標題", metaDesc:"Meta 描述", langAttr:"HTML lang", outline:"標題大綱",
-  aiVerdictTitle:"AI 解讀", sysPrompt:"你係資深軟件分析師。讀呢份 JSON 建造清單，用簡潔白話畀結論：呢舊嘢係咩、點樣砌出嚟、同 3 點值得留意嘅觀察。唔用 markdown 表格，短段落加點列就得。唔肯定就老實講。"
 }};
 let LANG = localStorage.getItem("reamo-lang") || "en";
 /* 3-way color theme: white / silver (default) / black */
@@ -585,30 +546,9 @@ function renderWeb(d){
 }
 function renderDossier(){ if(LAST) $("dossier").innerHTML = LAST.kind==="github"?renderGithub(LAST):renderWeb(LAST); }
 
-/* ---------------- AI (BYOK) ---------------- */
-function loadAI(){ try{ const s=JSON.parse(localStorage.getItem("reamo-ai")||"{}");
-  if(s.endpoint) $("ai-endpoint").value=s.endpoint; if(s.model) $("ai-model").value=s.model; if(s.key) $("ai-key").value=s.key; }catch(e){} }
-function saveAI(){ localStorage.setItem("reamo-ai", JSON.stringify({endpoint:$("ai-endpoint").value.trim(), model:$("ai-model").value.trim(), key:$("ai-key").value})); }
-async function interpretWithAI(){
-  if(!LAST) return;
-  const endpoint=$("ai-endpoint").value.trim(), model=$("ai-model").value.trim(), key=$("ai-key").value;
-  if(!key){ $("aiout").classList.add("show"); $("aiout").textContent=t("errAiKey"); return; }
-  saveAI();
-  const btn=$("btn-ai"); btn.disabled=true; const old=btn.textContent; btn.textContent=t("aiWorking");
-  $("aiout").classList.add("show"); $("aiout").textContent="…";
-  try{
-    const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
-      body:JSON.stringify({model, messages:[{role:"system",content:t("sysPrompt")},{role:"user",content:JSON.stringify(LAST).slice(0,12000)}], temperature:0.4})});
-    if(!r.ok) throw new Error("HTTP "+r.status);
-    const j=await r.json();
-    $("aiout").textContent=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||JSON.stringify(j).slice(0,2000);
-  }catch(e){ $("aiout").textContent=t("errAi")+e.message; }
-  btn.disabled=false; btn.textContent=old;
-}
-
 /* ---------------- main flow ---------------- */
 async function analyze(){
-  const raw=$("target").value; clearLog(); $("aiout").classList.remove("show");
+  const raw=$("target").value; clearLog();
   const c=classify(raw);
   if(c.type==="invalid"){ $("dossier").innerHTML=`<div class="empty">${esc(t("errInvalid"))}</div>`; return; }
   const btn=$("btn-go"); btn.disabled=true; const old=btn.textContent; btn.textContent=t("analyzing");
@@ -663,11 +603,10 @@ $("btn-go").addEventListener("click",analyze);
 $("target").addEventListener("keydown",e=>{ if(e.key==="Enter") analyze(); });
 $("btn-en").addEventListener("click",()=>applyLang("en"));
 $("btn-zh").addEventListener("click",()=>applyLang("zh"));
-$("btn-ai").addEventListener("click",interpretWithAI);
 document.querySelectorAll("[data-sample]").forEach(b=>b.addEventListener("click",()=>{
   const [k,v]=b.dataset.sample.split(/:(.+)/); $("target").value = k==="gh"? v : v; analyze();
 }));
-loadAI(); applyLang(LANG);
+applyLang(LANG);
 (function(){ const m=location.hash.match(/^#autotest=(github|web)\|(.+)$/);
   if(m) runAutotest(m[1], decodeURIComponent(m[2])); })();
 </script>
